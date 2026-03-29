@@ -1,0 +1,22 @@
+{
+  "name": "chatgpt-codex-skills-bundle",
+  "version": "0.1.0",
+  "private": false,
+  "description": "ChatGPT login/session persistence + ChatGPT Pro async delegation skills and reference implementation for Codex-style agents.",
+  "license": "MIT",
+  "scripts": {
+    "chatgpt-login:session": "ts-node src/chatgpt-login-session.ts",
+    "chatgpt-auth:session": "ts-node src/tools/extract-auth-session.ts",
+    "chatgpt-pro:task": "ts-node src/chatgpt-pro-task.ts",
+    "chatgpt-pro:submit": "ts-node src/chatgpt-pro-task.ts submit",
+    "chatgpt-pro:check": "ts-node src/chatgpt-pro-task.ts check"
+  },
+  "dependencies": {
+    "playwright": "^1.55.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}

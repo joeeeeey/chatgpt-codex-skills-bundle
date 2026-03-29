@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChatGPT Login Session"
+  short_description: "Log into ChatGPT and persist session.json per account"
+  default_prompt: "Use $chatgpt-login-session to log into a ChatGPT account and save session.json for later automation."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChatGPT Pro Async Delegate"
+  short_description: "Submit and recover async ChatGPT Pro analysis tasks"
+  default_prompt: "Use $chatgpt-pro-async-delegate to submit a deep-analysis task to ChatGPT Pro or check an existing Pro task result."
