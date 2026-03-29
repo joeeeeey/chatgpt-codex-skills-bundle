@@ -72,8 +72,8 @@ export interface OtpProvider {
 
 /** Maps provider name → env-var keys it needs. Used by loadCredentials. */
 export const PROVIDER_ENV_KEYS: Record<string, string[]> = {
-  "mail.com": ["SORA_EMAIL", "MAIL_COM_PASSWORD"],
-  "mails.blog": ["SORA_EMAIL"],
+  "mail.com": ["CHATGPT_EMAIL", "MAIL_COM_PASSWORD"],
+  "mails.blog": ["CHATGPT_EMAIL"],
 };
 
 // ── Factory ──

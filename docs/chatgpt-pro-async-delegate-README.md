@@ -21,14 +21,14 @@
 
 完整链路分为 4 段：
 
-1. **登录 ChatGPT / Sora**
+1. **登录 ChatGPT / ChatGPT**
 2. **持久化 auth session**
 3. **提交 ChatGPT Pro 分析任务**
 4. **异步检查并回收结果**
 
 推荐把前两步独立封装为 skill：
 
-- `.agents/skills/chatgpt-login-session/`
+- `skills/chatgpt-login-session/`
 
 ### 2.1 登录
 
@@ -36,7 +36,7 @@
 
 ```bash
 npm run chatgpt-login:session -- \
-  --account data/accounts/account-xxx@mail.com \
+  --account data/accounts/account-your-email@example.com \
   --otp-provider mail.com \
   --secrets-file /path/to/temp.env \
   --channel chrome \
@@ -56,21 +56,21 @@ npm run chatgpt-login:session -- \
 
 ```bash
 npm run chatgpt-auth:session -- \
-  --account data/accounts/account-xxx@mail.com
+  --account data/accounts/account-your-email@example.com
 ```
 
 默认保存到：
 
 ```text
-data/accounts/account-xxx@mail.com/session.json
+data/accounts/account-your-email@example.com/session.json
 ```
 
 也可以显式指定输出：
 
 ```bash
 npm run chatgpt-auth:session -- \
-  --account data/accounts/account-xxx@mail.com \
-  --out data/accounts/account-xxx@mail.com/session.json
+  --account data/accounts/account-your-email@example.com \
+  --out data/accounts/account-your-email@example.com/session.json
 ```
 
 ### 2.2.1 重要注意点
@@ -86,7 +86,7 @@ npm run chatgpt-auth:session -- \
 
 ```bash
 npm run chatgpt-pro:submit -- \
-  --account account-xxx@mail.com \
+  --account account-your-email@example.com \
   --prompt-file /path/to/prompt.md \
   --attach /path/to/context-1.md \
   --attach /path/to/context-2.zip \
@@ -114,7 +114,7 @@ npm run chatgpt-pro:submit -- \
 
 ```bash
 npm run chatgpt-pro:submit -- \
-  --session data/accounts/account-xxx@mail.com/session.json \
+  --session data/accounts/account-your-email@example.com/session.json \
   --prompt-file /path/to/prompt.md \
   --json
 ```
@@ -147,19 +147,19 @@ ChatGPT Pro 委托任务支持两种指定方式：
 推荐。
 
 ```bash
---account account-km.financem@mail.com
+--account account-your-email@example.com
 ```
 
 它会自动解析为：
 
 ```text
-data/accounts/account-km.financem@mail.com/session.json
+data/accounts/account-your-email@example.com/session.json
 ```
 
 也支持直接给账号目录：
 
 ```bash
---account data/accounts/account-km.financem@mail.com
+--account data/accounts/account-your-email@example.com
 ```
 
 ### 方式 B：`--session`
@@ -167,7 +167,7 @@ data/accounts/account-km.financem@mail.com/session.json
 直接指定 session 文件：
 
 ```bash
---session data/accounts/account-km.financem@mail.com/session.json
+--session data/accounts/account-your-email@example.com/session.json
 ```
 
 ### 优先级
@@ -316,7 +316,7 @@ sequenceDiagram
 
 补充验证：
 
-- `--account account-xxx@mail.com` 的 submit/check 流程已实际跑通
+- `--account account-your-email@example.com` 的 submit/check 流程已实际跑通
 - `chatgpt-auth:session` 在 profile 不完整时会显式失败，避免假成功
 
 ---

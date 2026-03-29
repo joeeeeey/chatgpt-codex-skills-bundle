@@ -26,12 +26,12 @@ For the full end-to-end architecture and publish-ready flow notes, read:
 
 - This skill depends on a valid ChatGPT `session.json`.
 - Preferred location:
-  - `data/accounts/account-xxx@mail.com/session.json`
+  - `data/accounts/account-your-email@example.com/session.json`
 - Obtain it by composing the existing login/session flow:
 
 ```bash
-npm run chatgpt-login:session -- --account data/accounts/account-xxx@mail.com --otp-provider mail.com --secrets-file /path/to/temp.env --channel chrome --verbose 1
-npm run chatgpt-auth:session -- --account data/accounts/account-xxx@mail.com
+npm run chatgpt-login:session -- --account data/accounts/account-your-email@example.com --otp-provider mail.com --secrets-file /path/to/temp.env --channel chrome --verbose 1
+npm run chatgpt-auth:session -- --account data/accounts/account-your-email@example.com
 ```
 
 - `chatgpt-auth:session` now saves to `<account-dir>/session.json` by default.
@@ -58,7 +58,7 @@ Example:
 
 ```bash
 npm run chatgpt-pro:submit -- \
-  --account account-xxx@mail.com \
+  --account account-your-email@example.com \
   --prompt-file /tmp/prompt.md \
   --attach /tmp/context/prd.md \
   --attach /tmp/context/src-components.zip \
@@ -77,19 +77,19 @@ For serious analysis, you should **err on the side of over-supplying context** r
 2. Run:
 
 ```bash
-npm run chatgpt-pro:submit -- --account account-xxx@mail.com --prompt-file /path/to/prompt.md --source codex --json
+npm run chatgpt-pro:submit -- --account account-your-email@example.com --prompt-file /path/to/prompt.md --source codex --json
 ```
 
 Or:
 
 ```bash
-cat /path/to/prompt.md | npm run chatgpt-pro:submit -- --account account-xxx@mail.com --source codex --json
+cat /path/to/prompt.md | npm run chatgpt-pro:submit -- --account account-your-email@example.com --source codex --json
 ```
 
 Or explicitly choose a session file:
 
 ```bash
-npm run chatgpt-pro:submit -- --session data/accounts/account-xxx@mail.com/session.json --prompt-file /path/to/prompt.md --json
+npm run chatgpt-pro:submit -- --session data/accounts/account-your-email@example.com/session.json --prompt-file /path/to/prompt.md --json
 ```
 
 3. Report back:
@@ -124,7 +124,7 @@ npm run chatgpt-pro:check -- --task latest --wait 1 --timeout-ms 120000 --poll-i
 If you need to force a specific account/session at check time:
 
 ```bash
-npm run chatgpt-pro:check -- --task latest --account account-xxx@mail.com --json
+npm run chatgpt-pro:check -- --task latest --account account-your-email@example.com --json
 ```
 
 Report back:

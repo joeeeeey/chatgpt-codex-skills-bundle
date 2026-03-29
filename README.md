@@ -3,7 +3,7 @@
 A publishable bundle of two Codex-style skills plus a minimal TypeScript reference implementation:
 
 1. `chatgpt-login-session`
-   - Log into **ChatGPT web** (not Sora)
+   - Log into **ChatGPT web**
    - Complete OpenAI auth + OTP
    - Persist `storage_state.json` and `session.json` per account
 
@@ -28,8 +28,8 @@ This bundle is for agentic workflows where Codex (or a similar AI agent) should:
 ## Included skills
 
 ```text
-.agents/skills/chatgpt-login-session/
-.agents/skills/chatgpt-pro-async-delegate/
+skills/chatgpt-login-session/
+skills/chatgpt-pro-async-delegate/
 ```
 
 Both skills include `SKILL.md` and `agents/openai.yaml` metadata.
@@ -41,13 +41,8 @@ Both skills include `SKILL.md` and `agents/openai.yaml` metadata.
 This repo also includes a minimal runnable implementation:
 
 ```text
-src/chatgpt-login-session.ts
-src/tools/extract-auth-session.ts
-src/chatgpt-pro-task.ts
-src/chatgpt/
-src/chatgpt-pro/
-src/login/
-src/sora/
+skills/chatgpt-login-session/
+skills/chatgpt-pro-async-delegate/
 ```
 
 ---
@@ -72,15 +67,15 @@ If you want to use real Chrome instead of bundled Chromium, make sure Chrome is 
 Logs into **ChatGPT** and saves:
 
 ```text
-data/accounts/account-xxx@mail.com/storage_state.json
-data/accounts/account-xxx@mail.com/session.json
+data/accounts/account-your-email@example.com/storage_state.json
+data/accounts/account-your-email@example.com/session.json
 ```
 
 ### Example
 
 ```bash
 npm run chatgpt-login:session -- \
-  --account data/accounts/account-xxx@mail.com \
+  --account data/accounts/account-your-email@example.com \
   --otp-provider mail.com \
   --secrets-file /path/to/temp.env \
   --channel chrome \
@@ -92,8 +87,8 @@ npm run chatgpt-login:session -- \
 
 The login flow expects credentials such as:
 
-- `SORA_EMAIL`
-- `MAIL_COM_PASSWORD`
+- `CHATGPT_EMAIL`
+- `MAIL_COM_PASSWORD (if using mail.com)`
 - optional `OPENAI_PASSWORD`
 
 You can provide them via:
@@ -104,7 +99,7 @@ You can provide them via:
 
 ### Notes
 
-- This targets `chatgpt.com`, **not** `sora.chatgpt.com`
+- This targets `chatgpt.com`, **not** `chatgpt.com`
 - It can reuse the existing mail OTP provider workflow
 - Browser stays open with `--hold-ms` for E2E observation
 
@@ -129,7 +124,7 @@ Submits a deep-analysis task to ChatGPT Pro and stores local task state:
 
 ```bash
 npm run chatgpt-pro:submit -- \
-  --account account-xxx@mail.com \
+  --account account-your-email@example.com \
   --prompt-file /path/to/prompt.md \
   --attach /path/to/context-1.md \
   --attach /path/to/context-2.zip \

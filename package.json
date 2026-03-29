@@ -5,11 +5,11 @@
   "description": "ChatGPT login/session persistence + ChatGPT Pro async delegation skills and reference implementation for Codex-style agents.",
   "license": "MIT",
   "scripts": {
-    "chatgpt-login:session": "ts-node src/chatgpt-login-session.ts",
-    "chatgpt-auth:session": "ts-node src/tools/extract-auth-session.ts",
-    "chatgpt-pro:task": "ts-node src/chatgpt-pro-task.ts",
-    "chatgpt-pro:submit": "ts-node src/chatgpt-pro-task.ts submit",
-    "chatgpt-pro:check": "ts-node src/chatgpt-pro-task.ts check"
+    "chatgpt-login:session": "ts-node skills/chatgpt-login-session/scripts/chatgpt-login-session.ts",
+    "chatgpt-auth:session": "ts-node skills/chatgpt-login-session/scripts/lib/tools/extract-auth-session.ts",
+    "chatgpt-pro:task": "ts-node skills/chatgpt-pro-async-delegate/scripts/chatgpt-pro-task.ts",
+    "chatgpt-pro:submit": "ts-node skills/chatgpt-pro-async-delegate/scripts/chatgpt-pro-task.ts submit",
+    "chatgpt-pro:check": "ts-node skills/chatgpt-pro-async-delegate/scripts/chatgpt-pro-task.ts check"
   },
   "dependencies": {
     "playwright": "^1.55.0"

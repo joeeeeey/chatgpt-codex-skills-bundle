@@ -5,8 +5,7 @@
  * mail.com, finds the latest OpenAI verification-code email, and extracts
  * the 6-digit OTP.
  *
- * The separate browser avoids cookie/session conflicts with the Sora
- * persistent context.
+ * The separate browser avoids cookie/session conflicts with the main ChatGPT browser context.
  */
 
 import { chromium } from "playwright";
@@ -831,11 +830,11 @@ export function createMailComOtpProvider(): OtpProvider {
     name: "mail.com",
 
     resolveCredentials(raw: RawCredentials): MailComCredentials {
-      const email = raw.SORA_EMAIL;
+      const email = raw.CHATGPT_EMAIL;
       const password = raw.MAIL_COM_PASSWORD;
       if (!email || !password) {
         throw new Error(
-          "mail.com OTP provider requires SORA_EMAIL and MAIL_COM_PASSWORD.\n" +
+          "mail.com OTP provider requires CHATGPT_EMAIL and MAIL_COM_PASSWORD.\n" +
             "Set them as env vars, in --secrets-file, or in the account .env."
         );
       }

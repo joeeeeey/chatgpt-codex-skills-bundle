@@ -12,10 +12,10 @@ async function waitForComposerUi(page: Page, timeoutMs: number): Promise<void> {
     if (comboboxes > 0 || fileInputs > 0 || promptInputs > 0) return;
     await page.waitForTimeout(500);
   }
-  throw new Error("Timed out waiting for Sora composer UI");
+  throw new Error("Timed out waiting for ChatGPT composer UI");
 }
 
-export type SoraAuthCheckResult = {
+export type BrowserAuthCheckResult = {
   ok: boolean;
   url: string;
   title: string;
@@ -72,10 +72,10 @@ async function hasLoginUi(page: Page): Promise<boolean> {
   return false;
 }
 
-export async function checkSoraAuthenticatedPage(
+export async function checkBrowserAuthenticatedPage(
   page: Page,
   opts: { composerTimeoutMs?: number | undefined; requireComposerUi?: boolean | undefined } = {}
-): Promise<SoraAuthCheckResult> {
+): Promise<BrowserAuthCheckResult> {
   const requireComposerUi = opts.requireComposerUi !== false;
   const composerTimeoutMs = Math.max(1_000, Number(opts.composerTimeoutMs ?? 30_000));
 

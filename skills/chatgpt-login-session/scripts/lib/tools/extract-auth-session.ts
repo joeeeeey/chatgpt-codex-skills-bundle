@@ -2,9 +2,9 @@
  * Extract ChatGPT auth session token for account renewal.
  *
  * Usage:
- *   npx ts-node src/tools/extract-auth-session.ts --account data/accounts/account-xxx@mail.com
- *   npx ts-node src/tools/extract-auth-session.ts --account data/accounts/account-xxx@mail.com --out data/accounts/account-xxx@mail.com/session.json
- *   make auth-session ACCOUNT=account-acverlirasi@mail.com
+ *   npx ts-node src/tools/extract-auth-session.ts --account data/accounts/account-your-email@example.com
+ *   npx ts-node src/tools/extract-auth-session.ts --account data/accounts/account-your-email@example.com --out data/accounts/account-your-email@example.com/session.json
+ *   run extract-auth-session against your account directory
  *
  * What it does:
  *   1. Launches browser with the account's saved profile (persistent context)
@@ -20,7 +20,7 @@
 import * as fs from 'node:fs';
 import * as path from 'path';
 import { saveChatgptSessionFromContext } from '../chatgpt/auth-session';
-import { launchWithAccount } from '../sora/launchWithAccount';
+import { launchWithAccount } from '../browser/launchWithAccount';
 
 function getArg(flag: string): string | undefined {
   const argv = process.argv;
@@ -39,7 +39,7 @@ async function main() {
 
   if (!accountDir) {
     console.error('Usage: npx ts-node src/tools/extract-auth-session.ts --account <account-dir>');
-    console.error('  e.g. --account data/accounts/account-acverlirasi@mail.com');
+    console.error('  e.g. --account data/accounts/account-your-email@example.com');
     process.exit(1);
   }
 

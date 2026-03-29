@@ -15,17 +15,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { submitTask, checkTask, resolveSessionInput } from './chatgpt-pro/automation';
-import { inferEffort } from './chatgpt-pro/effort';
-import { DEFAULT_TASKS_ROOT, createInitialTask, ensureTasksRoot, resolveTask } from './chatgpt-pro/store';
-import type { CheckTaskResult, ProTaskEffortMode, ProTaskResolved, SubmitTaskResult } from './chatgpt-pro/types';
+import { submitTask, checkTask, resolveSessionInput } from './lib/chatgpt-pro/automation';
+import { inferEffort } from './lib/chatgpt-pro/effort';
+import { DEFAULT_TASKS_ROOT, createInitialTask, ensureTasksRoot, resolveTask } from './lib/chatgpt-pro/store';
+import type { CheckTaskResult, ProTaskEffortMode, ProTaskResolved, SubmitTaskResult } from './lib/chatgpt-pro/types';
 
 const HELP_TEXT = `ChatGPT Pro async delegation
 
 Usage:
-  ts-node src/chatgpt-pro-task.ts submit [options]
-  ts-node src/chatgpt-pro-task.ts check [options]
-  ts-node src/chatgpt-pro-task.ts list [options]
+  ts-node skills/chatgpt-pro-async-delegate/scripts/chatgpt-pro-task.ts submit [options]
+  ts-node skills/chatgpt-pro-async-delegate/scripts/chatgpt-pro-task.ts check [options]
+  ts-node skills/chatgpt-pro-async-delegate/scripts/chatgpt-pro-task.ts list [options]
 
 Submit options:
   --prompt-file <path>       Read the prompt from a markdown/text file

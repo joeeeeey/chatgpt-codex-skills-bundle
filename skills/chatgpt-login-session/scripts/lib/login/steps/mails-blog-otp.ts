@@ -172,10 +172,10 @@ export function createMailsBlogOtpProvider(): OtpProvider {
     name: "mails.blog",
 
     resolveCredentials(raw: RawCredentials): MailsBlogCredentials {
-      const email = raw.SORA_EMAIL;
+      const email = raw.CHATGPT_EMAIL;
       if (!email) {
         throw new Error(
-          "mails.blog OTP provider requires SORA_EMAIL.\n" +
+          "mails.blog OTP provider requires CHATGPT_EMAIL.\n" +
           "Set it as env var, in --secrets-file, or in the account .env."
         );
       }

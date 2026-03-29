@@ -166,7 +166,7 @@ async function handlePasswordPage(
           const requestTimestamp = Date.now();
           await submitBtn.click({ timeout: timeoutMs });
 
-          // Wait for navigation — might be redirect to Sora or other pages
+          // Wait for navigation — might redirect to ChatGPT or other pages
           try {
             await page.waitForURL(
               (url) => !url.toString().includes("/log-in/password"),

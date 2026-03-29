@@ -7,7 +7,7 @@ import { waitForChatgptUiSettled } from '../chatgpt/auth-session';
 import { appendEvent, recordError, recordScreenshot, renameTaskDir, saveDebugJson, saveResponse, updateStatus } from './store';
 import type { CheckTaskResult, ProTaskEffort, ProTaskMetadata, ProTaskResolved, ProTaskStatus, SubmitTaskResult } from './types';
 
-const DEFAULT_SESSION = 'data/accounts/account-km.financem@mail.com/session.json';
+const DEFAULT_SESSION = 'data/accounts/account-your-email@example.com/session.json';
 const DEFAULT_ACCOUNTS_ROOT = 'data/accounts';
 const CHATGPT_HOME_URL = 'https://chatgpt.com/';
 const DEFAULT_READY_TIMEOUT_MS = 60_000;
@@ -38,8 +38,10 @@ export function resolveSessionPath(explicitPath?: string): string {
     return resolved;
   }
 
-  const defaultResolved = path.resolve(DEFAULT_SESSION);
-  if (fs.existsSync(defaultResolved)) return defaultResolved;
+  if (DEFAULT_SESSION) {
+    const defaultResolved = path.resolve(DEFAULT_SESSION);
+    if (fs.existsSync(defaultResolved)) return defaultResolved;
+  }
 
   const accountsRoot = path.resolve('data/accounts');
   if (!fs.existsSync(accountsRoot)) {

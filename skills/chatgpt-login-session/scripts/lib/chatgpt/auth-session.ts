@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import type { BrowserContext, Page } from 'playwright';
 
-import { isCloudflareChallengeTitle, isLoginRedirectUrl } from '../sora/auth';
+import { isCloudflareChallengeTitle, isLoginRedirectUrl } from '../browser/auth';
 
 export type ChatgptAuthCheckResult = {
   ok: boolean;

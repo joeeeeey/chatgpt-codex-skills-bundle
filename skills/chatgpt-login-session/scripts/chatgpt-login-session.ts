@@ -1,5 +1,5 @@
 /**
- * chatgpt-login-session — log into ChatGPT (not Sora) and persist session.json.
+ * chatgpt-login-session — log into ChatGPT and persist session.json.
  *
  * Flow:
  *   1. Open chatgpt.com and detect whether already logged in
@@ -11,22 +11,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { checkChatgptAuthenticatedPage, extractChatgptSessionFromContext, saveChatgptSessionFromContext } from './chatgpt/auth-session';
-import { createDebugDir, log, maskEmail, captureDebugSnapshot, writeErrorSummary } from './login/debug';
-import { preflightMailComLogin } from './login/steps/mail-otp';
-import { createOtpProvider, DEFAULT_PROVIDER_NAME, PROVIDER_ENV_KEYS, type OtpProvider, type RawCredentials } from './login/steps/otp-provider';
-import { stepChatgptLogin } from './login/steps/chatgpt-login';
-import { stepOpenaiAuth } from './login/steps/openai-auth';
-import { submitOtpAndVerifyChatgpt } from './login/steps/otp-submit-chatgpt';
-import { launchWithAccount } from './sora/launchWithAccount';
+import { checkChatgptAuthenticatedPage, extractChatgptSessionFromContext, saveChatgptSessionFromContext } from './lib/chatgpt/auth-session';
+import { createDebugDir, log, maskEmail, captureDebugSnapshot, writeErrorSummary } from './lib/login/debug';
+import { preflightMailComLogin } from './lib/login/steps/mail-otp';
+import { createOtpProvider, DEFAULT_PROVIDER_NAME, PROVIDER_ENV_KEYS, type OtpProvider, type RawCredentials } from './lib/login/steps/otp-provider';
+import { stepChatgptLogin } from './lib/login/steps/chatgpt-login';
+import { stepOpenaiAuth } from './lib/login/steps/openai-auth';
+import { submitOtpAndVerifyChatgpt } from './lib/login/steps/otp-submit-chatgpt';
+import { launchWithAccount } from './lib/browser/launchWithAccount';
 
 const HELP_TEXT =
-  'Usage: npx ts-node src/chatgpt-login-session.ts \\\n' +
-  '  --account data/accounts/account-xxx@mail.com \\\n' +
+  'Usage: npx ts-node skills/chatgpt-login-session/scripts/chatgpt-login-session.ts \\\n' +
+  '  --account data/accounts/account-your-email@example.com \\\n' +
   '  [--otp-provider mail.com] [--otp CODE] \\\n' +
   '  [--channel chrome] [--headless 0|1] [--verbose 0|1] \\\n' +
   '  [--secrets-file path/to/.env] [--hold-ms 60000]\n\n' +
-  'This logs into ChatGPT (not Sora) and saves session.json in the account directory.';
+  'This logs into ChatGPT and saves session.json in the account directory.';
 
 function getArgValue(flag: string): string | undefined {
   const argv = process.argv;
@@ -63,34 +63,34 @@ function parseEnvFile(filePath: string): Record<string, string> {
 
 function loadCredentials(accountDir: string, providerName: string, secretsFile?: string): { email: string; raw: RawCredentials } {
   const neededKeys = PROVIDER_ENV_KEYS[providerName] ?? [];
-  const allKeys = new Set([...neededKeys, 'SORA_EMAIL', 'OPENAI_PASSWORD']);
+  const allKeys = new Set([...neededKeys, 'CHATGPT_EMAIL', 'OPENAI_PASSWORD']);
 
   const envRaw: RawCredentials = {};
   for (const key of allKeys) {
     if (process.env[key]) envRaw[key] = process.env[key]!;
   }
-  if (envRaw.SORA_EMAIL && neededKeys.every((k) => envRaw[k])) {
-    return { email: envRaw.SORA_EMAIL, raw: envRaw };
+  if (envRaw.CHATGPT_EMAIL && neededKeys.every((k) => envRaw[k])) {
+    return { email: envRaw.CHATGPT_EMAIL, raw: envRaw };
   }
 
   if (secretsFile && fs.existsSync(secretsFile)) {
     const env = parseEnvFile(secretsFile);
-    if (env.SORA_EMAIL && neededKeys.every((k) => env[k])) {
-      return { email: env.SORA_EMAIL, raw: env };
+    if (env.CHATGPT_EMAIL && neededKeys.every((k) => env[k])) {
+      return { email: env.CHATGPT_EMAIL, raw: env };
     }
   }
 
   const accountEnvPath = path.join(path.resolve(accountDir), '.env');
   if (fs.existsSync(accountEnvPath)) {
     const env = parseEnvFile(accountEnvPath);
-    if (env.SORA_EMAIL && neededKeys.every((k) => env[k])) {
-      return { email: env.SORA_EMAIL, raw: env };
+    if (env.CHATGPT_EMAIL && neededKeys.every((k) => env[k])) {
+      return { email: env.CHATGPT_EMAIL, raw: env };
     }
   }
 
   const dirMatch = path.basename(accountDir).match(/^account-(?:\d{8}-)?(.+@.+)/);
   if (dirMatch) {
-    const raw: RawCredentials = { SORA_EMAIL: dirMatch[1] };
+    const raw: RawCredentials = { CHATGPT_EMAIL: dirMatch[1] };
     for (const key of neededKeys) {
       if (process.env[key]) raw[key] = process.env[key]!;
     }
@@ -100,7 +100,7 @@ function loadCredentials(accountDir: string, providerName: string, secretsFile?:
   }
 
   throw new Error(
-    `Cannot determine credentials. Set SORA_EMAIL + provider credentials (${neededKeys.join(', ')}) as env vars, ` +
+    `Cannot determine credentials. Set CHATGPT_EMAIL + provider credentials (${neededKeys.join(', ')}) as env vars, ` +
       'or use --secrets-file, or place a .env in the account directory.'
   );
 }
