@@ -215,3 +215,9 @@ Do **not** commit real account credentials, session tokens, or runtime data.
 - never commit `data/accounts/**/session.json`
 - never commit decrypted `.env` / secrets files
 - never publish live tokens in screenshots or logs
+
+---
+
+## License
+
+This project is licensed under MITNC-1.0 (MIT + NO CLAUDE). See [LICENSE](LICENSE).
