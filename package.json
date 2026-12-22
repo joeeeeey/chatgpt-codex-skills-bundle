@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": false,
   "description": "ChatGPT login/session persistence + ChatGPT Pro async delegation skills and reference implementation for Codex-style agents.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "chatgpt-login:session": "ts-node skills/chatgpt-login-session/scripts/chatgpt-login-session.ts",
     "chatgpt-auth:session": "ts-node skills/chatgpt-login-session/scripts/lib/tools/extract-auth-session.ts",
